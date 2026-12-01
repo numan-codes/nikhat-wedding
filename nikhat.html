@@ -1,0 +1,1352 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikah Invitation - Nikhat weds Hasan | دعوت نامہ</title>
+<meta name="theme-color" content="#5a0a12">
+<meta property="og:title" content="Nikah Invitation - Nikhat weds Hasan">
+<meta property="og:description" content="Nikah: 21 December 2026, 11:00 AM">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#6b0f1a;
+--red-d:#3f060d;
+--gold:#e8c46a;
+--gold-d:#b98a2e;
+--cream:#fbf1d6;
+--serif:'Cormorant Garamond',Georgia,serif;
+--cinzel:'Cinzel',Georgia,serif;
+--arabic:'Amiri','Traditional Arabic',serif;
+--urdu:'Noto Nastaliq Urdu','Amiri',serif
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+-webkit-tap-highlight-color:transparent
+}
+
+html,body{
+height:100%;
+background:var(--red-d);
+color:var(--cream);
+font-family:var(--serif)
+}
+
+body{overflow-x:hidden}
+
+.bg{
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(ellipse at 50% 0%,#a01f30 0%,transparent 60%),
+repeating-linear-gradient(45deg,rgba(232,196,106,.05) 0 2px,transparent 2px 22px),
+repeating-linear-gradient(-45deg,rgba(232,196,106,.05) 0 2px,transparent 2px 22px),
+linear-gradient(180deg,var(--red),var(--red-d))
+}
+
+.gold-text{
+background:linear-gradient(180deg,#fff0b8,#e8c46a 45%,#b98a2e);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
+
+/* MUSIC ON/OFF BUTTON */
+#musicBtn{
+position:fixed;
+top:12px;
+right:12px;
+z-index:100;
+width:42px;
+height:42px;
+border-radius:50%;
+border:1.5px solid var(--gold);
+background:linear-gradient(180deg,#7d1422,#4a0910);
+color:var(--gold);
+font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 12px rgba(0,0,0,.5);
+cursor:pointer
+}
+
+/* COVER */
+#cover{
+position:fixed;
+inset:0;
+z-index:50;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:28px;
+background:radial-gradient(ellipse at center,#7a1322,#2e0409);
+transition:opacity .8s,visibility .8s
+}
+
+#cover.gone{
+opacity:0;
+visibility:hidden;
+pointer-events:none
+}
+
+.book-wrap{perspective:1400px}
+
+.book{
+position:relative;
+width:min(74vw,320px);
+aspect-ratio:3/4.2;
+cursor:pointer;
+transform-style:preserve-3d;
+transition:transform 1s
+}
+
+.book.open{transform:translateX(26%)}
+
+.page-in,.front{
+position:absolute;
+inset:0;
+border-radius:6px 14px 14px 6px
+}
+
+.page-in{
+background:linear-gradient(135deg,#fff6dc,#f0dca4);
+box-shadow:0 20px 50px rgba(0,0,0,.55);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:var(--red);
+padding:18px;
+font-family:var(--arabic);
+font-size:clamp(20px,6vw,28px);
+line-height:1.6
+}
+
+.front{
+transform-origin:left center;
+transition:transform 1.1s cubic-bezier(.6,.05,.25,1);
+backface-visibility:hidden;
+background:linear-gradient(145deg,#8c1827,#4a0910);
+border:2px solid var(--gold);
+box-shadow:inset 0 0 0 6px var(--red-d),inset 0 0 0 7px var(--gold-d),0 20px 50px rgba(0,0,0,.6);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+text-align:center;
+padding:20px
+}
+
+.book.open .front{transform:rotateY(-165deg)}
+
+.front .cr{font-size:44px;line-height:1}
+
+.front .pair{
+display:grid;
+grid-template-columns:1fr 1fr;
+width:100%;
+align-items:center
+}
+
+.front .pair>div:last-child{
+border-left:1px solid rgba(232,196,106,.4);
+font-family:var(--urdu)
+}
+
+.front h1{
+font-family:var(--cinzel);
+font-size:clamp(15px,4.4vw,19px);
+letter-spacing:.18em
+}
+
+.front .u h1{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:clamp(20px,6vw,26px)
+}
+
+.front .nm{
+font-style:italic;
+font-size:clamp(20px,6vw,26px);
+font-weight:700
+}
+
+.front .u .nm{
+font-style:normal;
+font-size:clamp(18px,5.4vw,22px);
+line-height:2
+}
+
+.front .line{
+width:60%;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent)
+}
+
+.tap{
+font-family:var(--cinzel);
+letter-spacing:.25em;
+font-size:12px;
+color:var(--gold);
+animation:pulse 1.8s infinite;
+transition:opacity .4s;
+text-align:center;
+line-height:2
+}
+
+.tap span{
+display:block;
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:14px
+}
+
+@keyframes pulse{
+0%,100%{opacity:.35}
+50%{opacity:1}
+}
+
+/* MAIN */
+#main{
+max-width:520px;
+margin:0 auto;
+padding:0 0 40px;
+opacity:0;
+transition:opacity 1s ease .2s
+}
+
+#main.show{opacity:1}
+
+.frame{
+margin:14px;
+border:2px solid var(--gold-d);
+border-radius:18px;
+padding:8px;
+background:rgba(0,0,0,.18);
+box-shadow:0 0 0 1px rgba(232,196,106,.25),0 10px 40px rgba(0,0,0,.4)
+}
+
+.frame-in{
+border:1px solid rgba(232,196,106,.5);
+border-radius:12px;
+padding:26px 12px;
+text-align:center
+}
+
+.dome{
+font-size:44px;
+line-height:1;
+margin-bottom:6px
+}
+
+.bismillah{
+font-family:var(--arabic);
+font-size:clamp(28px,9vw,40px);
+line-height:1.7
+}
+
+.reveal-box{
+position:relative;
+margin:22px auto 0;
+width:100%;
+max-width:340px
+}
+
+.hint{
+font-family:var(--cinzel);
+font-size:10px;
+letter-spacing:.18em;
+color:var(--gold);
+margin-bottom:12px;
+line-height:1.9;
+transition:opacity .5s
+}
+
+.hint span{
+display:block;
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:13px
+}
+
+.date-panel{
+position:relative;
+overflow:hidden;
+border-radius:12px;
+border:1.5px solid var(--gold);
+background:linear-gradient(180deg,#fff6dc,#f0dca4);
+color:var(--red);
+padding:14px 6px;
+min-height:130px;
+display:flex;
+align-items:center;
+box-shadow:0 8px 24px rgba(0,0,0,.4)
+}
+
+.date-panel .pair{
+display:grid;
+grid-template-columns:1fr 1fr;
+width:100%;
+align-items:center;
+text-align:center
+}
+
+.date-panel .pair>div:last-child{
+border-left:1px solid rgba(185,138,46,.5);
+direction:rtl;
+font-family:var(--urdu)
+}
+
+.date-panel small{
+display:block;
+font-family:var(--cinzel);
+font-size:10px;
+letter-spacing:.16em;
+font-weight:700
+}
+
+.date-panel .u small{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:13px
+}
+
+.date-panel .d{
+font-size:clamp(24px,7.5vw,32px);
+font-weight:700;
+line-height:1.1
+}
+
+.date-panel .u .d{
+font-size:clamp(20px,6vw,26px);
+line-height:1.8
+}
+
+.date-panel .s{
+font-style:italic;
+font-size:14px;
+font-weight:700
+}
+
+.date-panel .u .s{
+font-style:normal;
+font-size:12px;
+line-height:2
+}
+
+.veil{
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#a8782a,#e8c46a 50%,#a8782a);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:var(--cinzel);
+letter-spacing:.25em;
+color:var(--red-d);
+font-weight:700;
+font-size:13px;
+transition:transform 1.1s cubic-bezier(.7,0,.2,1);
+z-index:2
+}
+
+.veil.up{transform:translateY(-102%)}
+
+.tassel{
+position:absolute;
+right:12px;
+top:-6px;
+width:34px;
+height:120px;
+z-index:5;
+cursor:grab;
+touch-action:none;
+transition:transform .5s cubic-bezier(.3,1.6,.5,1);
+user-select:none
+}
+
+.tassel.drag{
+transition:none;
+cursor:grabbing
+}
+
+.tassel .cord{
+width:3px;
+height:70px;
+margin:0 auto;
+background:linear-gradient(90deg,#b98a2e,#fff0b8,#b98a2e);
+border-radius:2px
+}
+
+.tassel .knot{
+width:18px;
+height:16px;
+margin:-2px auto 0;
+background:radial-gradient(circle at 35% 30%,#fff0b8,#b98a2e);
+border-radius:50%
+}
+
+.tassel .fringe{
+width:26px;
+height:30px;
+margin:-2px auto 0;
+border-radius:4px 4px 14px 14px;
+background:repeating-linear-gradient(90deg,#e8c46a 0 3px,#b98a2e 3px 5px);
+box-shadow:0 4px 8px rgba(0,0,0,.4)
+}
+
+.countdown{
+margin-top:18px;
+display:flex;
+justify-content:center;
+gap:10px;
+opacity:0;
+transition:opacity 1s
+}
+
+.countdown.show{opacity:1}
+
+.cd{
+min-width:66px;
+padding:8px 4px;
+border:1px solid var(--gold-d);
+border-radius:10px;
+background:rgba(0,0,0,.25)
+}
+
+.cd b{
+display:block;
+font-size:24px;
+font-family:var(--cinzel)
+}
+
+.cd span{
+display:block;
+font-size:10px;
+letter-spacing:.12em;
+color:var(--gold);
+font-family:var(--cinzel);
+line-height:1.6
+}
+
+.cd em{
+font-style:normal;
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:12px
+}
+
+/* TWO BOXES */
+.two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:18px 10px 0
+}
+
+.col{
+border:2px solid var(--gold-d);
+border-radius:16px;
+padding:5px;
+background:rgba(0,0,0,.2);
+box-shadow:0 0 0 1px rgba(232,196,106,.22),0 10px 30px rgba(0,0,0,.35)
+}
+
+.col-in{
+border:1px solid rgba(232,196,106,.5);
+border-radius:11px;
+padding:2px 7px
+}
+
+.col.ur{
+direction:rtl;
+font-family:var(--urdu)
+}
+
+.r{
+padding:12px 2px;
+border-bottom:1px solid rgba(232,196,106,.22);
+text-align:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center
+}
+
+.r:last-child{border-bottom:0}
+
+.lb{
+font-family:var(--cinzel);
+font-size:9px;
+letter-spacing:.16em;
+color:var(--gold);
+line-height:1.6
+}
+
+.ur .lb{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:12px
+}
+
+.v{
+font-weight:700;
+font-size:clamp(15px,4.3vw,18px);
+line-height:1.25
+}
+
+.ur .v{
+font-size:clamp(12px,3.5vw,15px);
+line-height:2.1
+}
+
+.sm{
+font-size:clamp(12px,3.4vw,14px);
+color:#fff3d0;
+line-height:1.3
+}
+
+.ur .sm{
+font-size:clamp(11px,3.1vw,13px);
+line-height:2.1
+}
+
+.blessing{
+font-style:italic;
+font-size:clamp(13px,3.7vw,16px);
+line-height:1.35;
+color:#fff3d0
+}
+
+.ur .blessing{
+font-style:normal;
+font-size:clamp(11px,3.2vw,13px);
+line-height:2.1
+}
+
+.plate{
+width:100%;
+border:1.5px solid var(--gold);
+border-radius:18px;
+padding:8px 4px;
+background:linear-gradient(180deg,#7d1422,#560b15);
+box-shadow:inset 0 0 10px rgba(0,0,0,.4)
+}
+
+.plate .big{
+font-style:italic;
+font-weight:700;
+font-size:clamp(18px,5.4vw,23px);
+line-height:1.2
+}
+
+.ur .plate .big{
+font-style:normal;
+font-size:clamp(18px,5.4vw,22px);
+line-height:1.9
+}
+
+.weds{
+color:var(--gold);
+font-weight:700;
+font-style:italic;
+font-size:18px
+}
+
+.ur .weds{
+font-style:normal;
+font-size:15px
+}
+
+.ribbon{
+width:100%;
+background:linear-gradient(180deg,#fff6dc,#ecd596);
+color:var(--red);
+border:1.5px solid var(--gold);
+border-radius:24px;
+padding:6px 4px;
+font-family:var(--cinzel);
+font-weight:700;
+letter-spacing:.06em;
+font-size:clamp(11px,3.1vw,13px)
+}
+
+.ur .ribbon{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:clamp(14px,3.9vw,16px)
+}
+
+.addr .v{
+font-weight:600;
+font-size:clamp(12px,3.3vw,14px);
+line-height:1.35;
+color:#fff3d0
+}
+
+.ur .addr .v{
+font-size:clamp(11px,3vw,13px);
+line-height:2.1
+}
+
+.btn{
+display:inline-block;
+padding:9px 12px;
+border-radius:26px;
+text-decoration:none;
+text-align:center;
+font-family:var(--cinzel);
+font-weight:700;
+letter-spacing:.05em;
+font-size:11px;
+color:var(--red-d);
+background:linear-gradient(180deg,#fff0b8,#e8c46a 50%,#b98a2e);
+box-shadow:0 6px 14px rgba(0,0,0,.4)
+}
+
+.ur .btn{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:13px
+}
+
+.gold{
+font-style:italic;
+font-weight:700;
+font-size:clamp(16px,4.6vw,20px);
+line-height:1.3
+}
+
+.ur .gold{
+font-style:normal;
+font-size:clamp(14px,4vw,17px);
+line-height:2
+}
+
+.head{
+font-family:var(--cinzel);
+letter-spacing:.12em;
+font-size:10px;
+color:var(--gold);
+margin-bottom:2px
+}
+
+.ur .head{
+font-family:var(--urdu);
+letter-spacing:0;
+font-size:14px
+}
+
+.num{
+direction:ltr;
+font-family:var(--cinzel);
+font-size:12px;
+letter-spacing:.05em;
+color:var(--gold)
+}
+
+.acts{
+display:flex;
+gap:8px;
+margin-top:4px;
+direction:ltr
+}
+
+.ic{
+width:32px;
+height:32px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:15px;
+background:linear-gradient(180deg,#fff0b8,#e8c46a 50%,#b98a2e);
+color:var(--red-d);
+box-shadow:0 3px 8px rgba(0,0,0,.35)
+}
+
+.reg{
+color:var(--gold);
+font-style:italic;
+font-size:15px
+}
+
+.ur .reg{
+font-style:normal;
+font-size:13px
+}
+
+.regn{
+font-style:italic;
+font-weight:700;
+font-size:22px;
+color:var(--cream)
+}
+
+.ur .regn{
+font-style:normal;
+font-size:19px;
+line-height:2
+}
+
+.fx{
+opacity:0;
+transform:translateY(24px);
+transition:opacity .9s,transform .9s
+}
+
+.fx.in{
+opacity:1;
+transform:none
+}
+
+@media (prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition-duration:.01ms!important
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- BACKGROUND NASHEED -->
+<audio id="bgMusic" src="Shukran Allah (From Kurbaan).mp3" preload="auto" loop></audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicBtn" type="button" aria-label="Turn music off" title="Music on/off">&#128266;</button>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="book-wrap">
+    <div class="book" id="book" role="button" aria-label="Open invitation" tabindex="0">
+
+      <div class="page-in">
+        بِسْمِ ٱللَّهِ<br>
+        ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+      </div>
+
+      <div class="front">
+        <div class="cr gold-text">&#9790;</div>
+
+        <div class="pair">
+          <div><h1 class="gold-text">NIKAH</h1></div>
+          <div class="u"><h1 class="gold-text">نکاح</h1></div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="pair">
+          <div>
+            <div class="nm gold-text">Nikhat</div>
+            <div class="nm gold-text">&amp;</div>
+            <div class="nm gold-text">Hasan</div>
+          </div>
+
+          <div class="u">
+            <div class="nm gold-text">نکہت</div>
+            <div class="nm gold-text">اور</div>
+            <div class="nm gold-text">حسن</div>
+          </div>
+        </div>
+
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tap" id="tapHint">
+    TAP TO OPEN
+    <span>کھولنے کے لیے ٹیپ کریں</span>
+  </div>
+</div>
+
+<!-- MAIN INVITATION -->
+<main id="main">
+
+  <section class="frame fx">
+    <div class="frame-in">
+
+      <div class="dome gold-text">&#9790;</div>
+
+      <div class="bismillah gold-text">
+        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+      </div>
+
+      <div class="reveal-box">
+
+        <div class="hint" id="hint">
+          PULL THE TASSEL TO REVEAL THE DATE
+          <span>تاریخ دیکھنے کے لیے ڈوری کھینچیں</span>
+        </div>
+
+        <div class="date-panel">
+
+          <div class="veil" id="veil">
+            &#10022; DATE · تاریخ &#10022;
+          </div>
+
+          <div class="pair">
+
+            <div>
+              <small>NIKAH CEREMONY</small>
+              <div class="d">21 December</div>
+              <div class="s">
+                Monday, 2026<br>
+                11:00 AM
+              </div>
+            </div>
+
+            <div class="u">
+              <small>تقریبِ نکاح</small>
+              <div class="d">21 دسمبر</div>
+              <div class="s">
+                پیر، 2026<br>
+                11 رجب المرجب 1448 ھ<br>
+                صبح 11:00 بجے
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="tassel" id="tassel" aria-label="Pull to reveal date">
+          <div class="cord"></div>
+          <div class="knot"></div>
+          <div class="fringe"></div>
+        </div>
+
+        <div class="countdown" id="countdown">
+
+          <div class="cd">
+            <b id="cd-d">0</b>
+            <span>DAYS <em>دن</em></span>
+          </div>
+
+          <div class="cd">
+            <b id="cd-h">0</b>
+            <span>HRS <em>گھنٹے</em></span>
+          </div>
+
+          <div class="cd">
+            <b id="cd-m">0</b>
+            <span>MIN <em>منٹ</em></span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO BOXES -->
+  <div class="two fx" id="two">
+
+    <!-- ENGLISH BOX -->
+    <div class="col en">
+      <div class="col-in">
+
+        <div class="r">
+          <div class="blessing">
+            With the blessings of Allah, we cordially invite you to the auspicious occasion of the
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="plate">
+            <div class="big">Nikhat Sayyed</div>
+            <div class="sm">Mr. Niyazuddin Mainuddin Sayyed</div>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="weds">weds</div>
+        </div>
+
+        <div class="r">
+          <div class="plate">
+            <div class="big">Hasan Sayyed</div>
+            <div class="sm">Mr. Javed Usman Sayyed</div>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="ribbon">NIKAH CEREMONY</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">DATE</div>
+          <div class="v">21/12/2026<br>(Monday)</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">TIME</div>
+          <div class="v">11:00 AM</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">VENUE</div>
+          <div class="v">Nikah at<br>Al Noor Masjid</div>
+        </div>
+
+        <div class="r addr">
+          <div class="lb">ADDRESS</div>
+          <div class="v">
+            Dargah Hazrat Syed Hafiz Alauddin Ziya Chishti Rahmatullah Alaih, Ravna - Parada, Tq. Ghansawangi, Dist. Jalna
+          </div>
+        </div>
+
+        <div class="r">
+          <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Al%20Noor%20Masjid%2C%20Dargah%20Hazrat%20Syed%20Hafiz%20Alauddin%20Ziya%20Chishti%2C%20Ravna%20Parada%2C%20Ghansawangi%2C%20Jalna">
+          &#128205; OPEN IN MAPS
+          </a>
+        </div>
+
+        <div class="r">
+          <div class="head">ZER-E-SARPARASTI</div>
+          <div class="gold gold-text">Al-Haj Mainuddin Sayyed</div>
+        </div>
+
+        <div class="r">
+          <div class="gold gold-text">Niyazuddin Sayyed</div>
+          <div class="gold gold-text">Najimuddin Sayyed</div>
+        </div>
+
+        <div class="r">
+          <div class="v">Niyazuddin Sayyed</div>
+          <div class="num">9975943622</div>
+          <div class="acts">
+            <a class="ic" href="tel:+919975943622" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/919975943622" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="v">Najimuddin Sayyed</div>
+          <div class="num">9822259672</div>
+          <div class="acts">
+            <a class="ic" href="tel:+919822259672" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/919822259672" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="v">Mainuddin Sayyed</div>
+          <div class="num">8600702690</div>
+          <div class="acts">
+            <a class="ic" href="tel:+918600702690" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/918600702690" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="reg">With Best Regards,</div>
+          <div class="regn gold-text">Sayyed Family</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- URDU BOX -->
+    <div class="col ur">
+      <div class="col-in">
+
+        <div class="r">
+          <div class="blessing">
+            اللہ کے فضل و کرم سے، ہم آپ کو نہایت خلوص کے ساتھ اس مبارک موقع پر مدعو کرتے ہیں
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="plate">
+            <div class="big">نکہت سید</div>
+            <div class="sm">جناب نیاز الدین معین الدین سید</div>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="weds">کا نکاح</div>
+        </div>
+
+        <div class="r">
+          <div class="plate">
+            <div class="big">حسن سید</div>
+            <div class="sm">جناب جاوید عثمان سید</div>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="ribbon">تقریبِ نکاح</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">تاریخ</div>
+          <div class="v">21/12/2026 (پیر)<br>11 رجب المرجب 1448 ھ</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">وقت</div>
+          <div class="v">صبح 11:00 بجے</div>
+        </div>
+
+        <div class="r">
+          <div class="lb">مقام</div>
+          <div class="v">نکاح بمقام<br>النور مسجد</div>
+        </div>
+
+        <div class="r addr">
+          <div class="lb">پتہ</div>
+          <div class="v">
+            درگاہ حضرت سید حافظ علاؤالدین ضیاء چشتی رحمۃ اللہ علیہ، راونہ - پاراڈا، تعلقہ گھنساونگی، ضلع جالنہ
+          </div>
+        </div>
+
+        <div class="r">
+          <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Al%20Noor%20Masjid%2C%20Dargah%20Hazrat%20Syed%20Hafiz%20Alauddin%20Ziya%20Chishti%2C%20Ravna%20Parada%2C%20Ghansawangi%2C%20Jalna">
+          &#128205; نقشے میں دیکھیں
+          </a>
+        </div>
+
+        <div class="r">
+          <div class="head">زیرِ سرپرستی</div>
+          <div class="gold gold-text">الحاج معین الدین سید</div>
+        </div>
+
+        <div class="r">
+          <div class="gold gold-text">نیاز الدین سید</div>
+          <div class="gold gold-text">نجم الدین سید</div>
+        </div>
+
+        <div class="r">
+          <div class="v">نیاز الدین سید</div>
+          <div class="num">9975943622</div>
+          <div class="acts">
+            <a class="ic" href="tel:+919975943622" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/919975943622" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="v">نجم الدین سید</div>
+          <div class="num">9822259672</div>
+          <div class="acts">
+            <a class="ic" href="tel:+919822259672" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/919822259672" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="v">معین الدین سید</div>
+          <div class="num">8600702690</div>
+          <div class="acts">
+            <a class="ic" href="tel:+918600702690" aria-label="Call">&#128222;</a>
+            <a class="ic" href="https://wa.me/918600702690" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+          </div>
+        </div>
+
+        <div class="r">
+          <div class="reg">نیک تمناؤں کے ساتھ،</div>
+          <div class="regn gold-text">سید خاندان</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function(){
+
+  /* ---------- BACKGROUND NASHEED ---------- */
+
+  var audio=document.getElementById('bgMusic');
+  var musicBtn=document.getElementById('musicBtn');
+  var musicOn=false;
+
+  function startMusic(){
+
+    audio.volume=0.75;
+
+    var playPromise=audio.play();
+
+    if(playPromise && playPromise.then){
+
+      playPromise.then(function(){
+
+        musicOn=true;
+        musicBtn.innerHTML='&#128266;';
+        musicBtn.setAttribute('aria-label','Turn music off');
+        musicBtn.title='Music on';
+
+      }).catch(function(){
+
+        musicOn=false;
+        musicBtn.innerHTML='&#128263;';
+        musicBtn.setAttribute('aria-label','Turn music on');
+        musicBtn.title='Tap to play music';
+
+      });
+    }
+  }
+
+  /* MUSIC ON/OFF */
+
+  musicBtn.addEventListener('click',function(){
+
+    if(musicOn){
+
+      audio.pause();
+      musicOn=false;
+
+      musicBtn.innerHTML='&#128263;';
+      musicBtn.setAttribute('aria-label','Turn music on');
+      musicBtn.title='Music off';
+
+    }else{
+
+      startMusic();
+
+    }
+
+  });
+
+  /* ---------- BOOK ---------- */
+
+  var book=document.getElementById('book');
+  var cover=document.getElementById('cover');
+  var main=document.getElementById('main');
+  var opened=false;
+
+  function sync(){
+
+    var a=document.querySelectorAll('.col.en .r');
+    var b=document.querySelectorAll('.col.ur .r');
+
+    for(var i=0;i<a.length;i++){
+      a[i].style.minHeight='';
+      b[i].style.minHeight='';
+    }
+
+    for(var j=0;j<a.length;j++){
+
+      var h=Math.max(a[j].offsetHeight,b[j].offsetHeight);
+
+      a[j].style.minHeight=h+'px';
+      b[j].style.minHeight=h+'px';
+
+    }
+  }
+
+  window.addEventListener('resize',sync);
+
+  if(document.fonts&&document.fonts.ready){
+    document.fonts.ready.then(sync);
+  }
+
+  window.addEventListener('load',sync);
+
+  function observe(){
+
+    var els=document.querySelectorAll('.fx');
+
+    if(!('IntersectionObserver' in window)){
+
+      els.forEach(function(e){
+        e.classList.add('in');
+      });
+
+      return;
+    }
+
+    var io=new IntersectionObserver(function(en){
+
+      en.forEach(function(x){
+
+        if(x.isIntersecting){
+
+          x.target.classList.add('in');
+          io.unobserve(x.target);
+
+        }
+
+      });
+
+    },{threshold:.08});
+
+    els.forEach(function(e){
+      io.observe(e);
+    });
+
+  }
+
+  function openBook(){
+
+    if(opened)return;
+
+    opened=true;
+
+    startMusic();
+
+    document.getElementById('tapHint').style.opacity=0;
+
+    book.classList.add('open');
+
+    setTimeout(function(){
+
+      cover.classList.add('gone');
+      main.classList.add('show');
+
+      window.scrollTo(0,0);
+
+      sync();
+      observe();
+
+    },1700);
+
+  }
+
+  book.addEventListener('click',openBook);
+
+  book.addEventListener('keydown',function(e){
+
+    if(e.key==='Enter'||e.key===' '){
+      openBook();
+    }
+
+  });
+
+  /* ---------- TASSEL ---------- */
+
+  var tassel=document.getElementById('tassel');
+  var veil=document.getElementById('veil');
+  var hint=document.getElementById('hint');
+  var cd=document.getElementById('countdown');
+
+  var startY=0;
+  var dy=0;
+  var dragging=false;
+  var revealed=false;
+  var MAX=90;
+  var THRESH=55;
+
+  function reveal(){
+
+    if(revealed)return;
+
+    revealed=true;
+
+    veil.classList.add('up');
+    hint.style.opacity=0;
+    cd.classList.add('show');
+
+    if(navigator.vibrate){
+      navigator.vibrate(30);
+    }
+
+  }
+
+  tassel.addEventListener('pointerdown',function(e){
+
+    dragging=true;
+    startY=e.clientY;
+
+    tassel.classList.add('drag');
+
+    tassel.setPointerCapture(e.pointerId);
+
+  });
+
+  tassel.addEventListener('pointermove',function(e){
+
+    if(!dragging)return;
+
+    dy=Math.max(0,Math.min(MAX,e.clientY-startY));
+
+    tassel.style.transform='translateY('+dy+'px)';
+
+    if(dy>=THRESH){
+      reveal();
+    }
+
+  });
+
+  function end(){
+
+    if(!dragging)return;
+
+    dragging=false;
+
+    tassel.classList.remove('drag');
+    tassel.style.transform='translateY(0)';
+
+    if(dy>=THRESH){
+      reveal();
+    }
+
+    dy=0;
+
+  }
+
+  tassel.addEventListener('pointerup',end);
+  tassel.addEventListener('pointercancel',end);
+
+  tassel.addEventListener('click',function(){
+
+    if(!revealed&&dy===0){
+
+      tassel.style.transform='translateY(60px)';
+
+      setTimeout(function(){
+
+        tassel.style.transform='translateY(0)';
+        reveal();
+
+      },250);
+
+    }
+
+  });
+
+  /* ---------- COUNTDOWN ---------- */
+
+  var target=new Date('2026-12-21T11:00:00+05:30').getTime();
+
+  function tick(){
+
+    var d=Math.max(0,target-Date.now());
+
+    document.getElementById('cd-d').textContent=Math.floor(d/864e5);
+
+    document.getElementById('cd-h').textContent=Math.floor(d%864e5/36e5);
+
+    document.getElementById('cd-m').textContent=Math.floor(d%36e5/6e4);
+
+  }
+
+  tick();
+
+  setInterval(tick,30000);
+
+})();
+</script>
+
+</body>
+</html>
